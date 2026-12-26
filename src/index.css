@@ -1,0 +1,342 @@
+@import "tailwindcss";
+@import "./styles/exam-desk.css";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Bricolage Grotesque", "Kantumruy Pro", "Plus Jakarta Sans", sans-serif;
+  --font-sans: "Plus Jakarta Sans", "Kantumruy Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-khmer: "Kantumruy Pro", "Plus Jakarta Sans", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-ink: #17132b;
+  --color-paper: #f7f6fc;
+  --color-brand: #6c3bff;
+  --color-brand-hover: #5628e6;
+  --color-lime-accent: #c8f560;
+  --color-coral: #ff5c7a;
+  --color-mint: #12b981;
+  --color-success: #12b981;
+  --color-warning: #d97706;
+  --color-danger: #ff5c7a;
+  --color-info: #0284c7;
+
+  --duration-fast: 140ms;
+  --duration-base: 180ms;
+}
+
+/* Part C Design Tokens — "The answer sheet, but alive" */
+:root {
+  --bg: #f7f6fc;
+  --surface: #ffffff;
+  --surface-2: #efebf8;
+  --border: #e0daf0;
+  --border-strong: #c9bfdf;
+  --ink: #17132b;
+  --muted: #585073;
+  --brand: #6c3bff;
+  --brand-hover: #5628e6;
+  --brand-soft: #f0ebff;
+  --brand-border: #c6b5ff;
+  --lime: #c8f560;
+  --lime-ink: #17132b;
+  --coral: #ff5c7a;
+  --coral-ink: #b91c3c;
+  --coral-soft: #fff0f3;
+  --coral-border: #ffc2ce;
+  --mint: #12b981;
+  --mint-ink: #047857;
+  --mint-soft: #ecfdf5;
+  --mint-border: #a7f3d0;
+  --amber: #d97706;
+  --amber-ink: #92400e;
+  --amber-soft: #fffbeb;
+  --amber-border: #fde68a;
+  --ring-offset: #ffffff;
+  --card-shadow: none;
+  --elevated-shadow: 0 12px 32px -12px rgba(23, 19, 43, 0.22);
+}
+
+.dark {
+  --bg: #100d1f;
+  --surface: #1b1730;
+  --surface-2: #252041;
+  --border: #322b52;
+  --border-strong: #463d70;
+  --ink: #f5f3ff;
+  --muted: #b0a8cc;
+  --brand: #9575ff;
+  --brand-hover: #a78bfa;
+  --brand-soft: #261e4a;
+  --brand-border: #4e3f8f;
+  --lime: #c8f560;
+  --lime-ink: #17132b;
+  --coral: #ff5c7a;
+  --coral-ink: #ff859d;
+  --coral-soft: #36192a;
+  --coral-border: #692944;
+  --mint: #12b981;
+  --mint-ink: #34d399;
+  --mint-soft: #112c27;
+  --mint-border: #1d574a;
+  --amber: #f59e0b;
+  --amber-ink: #fbbf24;
+  --amber-soft: #332414;
+  --amber-border: #63441b;
+  --ring-offset: #1b1730;
+  --card-shadow: none;
+  --elevated-shadow: 0 20px 44px -14px rgba(0, 0, 0, 0.65);
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--bg);
+    color: var(--ink);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--ink);
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+  }
+
+  .dark h1,
+  .dark h2,
+  .dark h3,
+  .dark body {
+    letter-spacing: 0.005em;
+  }
+
+  /* Prevent iOS Safari auto-zoom on form controls */
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+  select,
+  textarea {
+    font-size: max(16px, 0.875rem);
+  }
+
+  @media (min-width: 640px) {
+    input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+    select,
+    textarea {
+      font-size: 0.875rem;
+    }
+  }
+
+  /* Prevent Chrome autofill white flash in both light & dark themes */
+  input:-webkit-autofill,
+  input:-webkit-autofill:hover,
+  input:-webkit-autofill:focus,
+  textarea:-webkit-autofill,
+  textarea:-webkit-autofill:hover,
+  textarea:-webkit-autofill:focus,
+  select:-webkit-autofill,
+  select:-webkit-autofill:hover,
+  select:-webkit-autofill:focus {
+    -webkit-box-shadow: 0 0 0 1000px var(--surface-2) inset !important;
+    box-shadow: 0 0 0 1000px var(--surface-2) inset !important;
+    -webkit-text-fill-color: var(--ink) !important;
+    caret-color: var(--ink);
+    transition: background-color 5000s ease-in-out 0s;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--brand);
+    outline-offset: 2px;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+  letter-spacing: -0.025em;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Flat, crisp answer-sheet surfaces (no glassmorphism, no gradient blobs, no nested shadows) */
+.soft-card,
+.soft-card-lg {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  box-shadow: none;
+}
+
+.bento-card {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  box-shadow: none;
+  transition: border-color var(--duration-fast) ease, background-color var(--duration-fast) ease;
+}
+
+.bento-card:hover {
+  border-color: var(--brand-border);
+}
+
+/* Replaced blur glassmorphism with solid flat surface */
+.glass-surface {
+  background-color: var(--surface);
+}
+
+/* Subtle flat answer-sheet dot pattern (used sparingly; no gradient blobs) */
+.hero-grid-bg {
+  background-image: radial-gradient(color-mix(in srgb, var(--ink) 8%, transparent) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Ambient glow disabled in favor of flat paper surface */
+.ambient-glow {
+  background: transparent;
+}
+
+.dark .ambient-glow {
+  background: transparent;
+}
+
+section[id],
+#auth-panel {
+  scroll-margin-top: 80px;
+}
+
+/* Signature Exam Bubble Circle — always pair with text/letter/icon, never color alone */
+.answer-bubble {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  line-height: 1;
+  transition: transform var(--duration-fast) ease, background-color var(--duration-fast) ease,
+    border-color var(--duration-fast) ease, color var(--duration-fast) ease;
+}
+
+/* Standardized form field styling */
+.field-input {
+  width: 100%;
+  border-radius: 0.75rem;
+  border: 1px solid var(--border);
+  background-color: var(--surface-2);
+  color: var(--ink);
+  transition: border-color var(--duration-fast) ease, background-color var(--duration-fast) ease;
+}
+
+.field-input::placeholder {
+  color: var(--muted);
+}
+
+.field-input:focus {
+  outline: none;
+  border-color: var(--brand);
+  background-color: var(--surface);
+}
+
+/* Tactile motion ONLY after user action */
+.press-lift {
+  transition: transform var(--duration-fast) ease,
+    border-color var(--duration-fast) ease,
+    background-color var(--duration-fast) ease,
+    color var(--duration-fast) ease;
+}
+
+.press-lift:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+/* Skip navigation link */
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 1rem;
+  z-index: 120;
+  background: var(--brand);
+  color: #ffffff;
+  padding: 0.625rem 1rem;
+  border-radius: 0.75rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  transition: top var(--duration-fast) ease;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.pb-safe {
+  padding-bottom: max(1rem, env(safe-area-inset-bottom));
+}
+
+.pb-mobile-nav {
+  padding-bottom: calc(4.75rem + env(safe-area-inset-bottom));
+}
+
+@media (min-width: 1024px) {
+  .pb-mobile-nav {
+    padding-bottom: 1.75rem;
+  }
+}
+
+@media print {
+  @page {
+    margin: 14mm;
+  }
+  .no-print {
+    display: none !important;
+  }
+  html,
+  body {
+    background: #ffffff !important;
+    color: #17132b !important;
+    font-size: 11pt;
+  }
+  main {
+    padding: 0 !important;
+    max-width: none !important;
+  }
+  table {
+    width: 100% !important;
+    border-collapse: collapse !important;
+  }
+  th,
+  td {
+    border: 1px solid #e0daf0 !important;
+    padding: 6px 8px !important;
+  }
+  .print-card,
+  .soft-card,
+  .soft-card-lg {
+    break-inside: avoid;
+    page-break-inside: avoid;
+    border: 1px solid #e0daf0 !important;
+    border-radius: 8px !important;
+    background: #ffffff !important;
+    box-shadow: none !important;
+  }
+  * {
+    box-shadow: none !important;
+  }
+}
